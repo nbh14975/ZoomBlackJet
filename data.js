@@ -77,6 +77,10 @@ const WEEKLY_SCORES = {
   12: {
     Noah: 160.54, Mirsky: 159.94, Seth: 159.34, Hampton: 135.56, Matthew: 130.3,
     Reese: 121.02, Logan: 112.72, JD: 103.6, Evan: 90.52, Brandon: 81.64
+  },
+  13: {
+    Evan: 132.06, Noah: 130.62, Logan: 127.22, Mirsky: 117.98, Hampton: 115.1,
+    Brandon: 114.84, Matthew: 108.98, Seth: 105.82, Reese: 96.16, JD: 60.7
   }
 };
 
@@ -2275,6 +2279,188 @@ const ROSTERS = {
       { n: "Tank Dell", pos: "WR", proj: 10.2, pts: 10.4, started: false },
       { n: "Konata Mumpfield", pos: "WR", proj: 8.2, pts: 10.9, started: false }
     ]
+  },
+  13: {
+    Noah: [
+      { n: "Brock Purdy", pos: "QB", proj: 20.4, pts: 29.32, started: true },
+      { n: "Chuba Hubbard", pos: "RB", proj: 19.2, pts: 13.2, started: true },
+      { n: "James Cook III", pos: "RB", proj: 18.2, pts: 14.3, started: true },
+      { n: "Amon-Ra St. Brown", pos: "WR", proj: 18.7, pts: 12.1, started: true },
+      { n: "Christian Watson", pos: "WR", proj: 14.7, pts: 20.3, started: true },
+      { n: "Chig Okonkwo", pos: "TE", proj: 8.9, pts: 3.2, started: true },
+      { n: "Zach Charbonnet", pos: "RB", proj: 16.1, pts: 26.5, started: true },
+      { n: "49ers", pos: "DST", proj: 6.8, pts: 7.0, started: true },
+      { n: "Ka'imi Fairbairn", pos: "K", proj: 8.5, pts: 4.7, started: true },
+      { n: "Travis Etienne Jr.", pos: "RB", proj: 13.0, pts: 13.4, started: false },
+      { n: "Tyler Warren", pos: "TE", proj: 0.0, pts: 0.0, started: false },
+      { n: "Luther Burden III", pos: "WR", proj: 11.7, pts: 8.5, started: false },
+      { n: "Kaelon Black", pos: "RB", proj: 7.5, pts: 4.1, started: false },
+      { n: "Ray Davis", pos: "RB", proj: 2.0, pts: 0.0, started: false },
+      { n: "Jaguars", pos: "DST", proj: 5.6, pts: 1.0, started: false },
+      { n: "C.J. Stroud", pos: "QB", proj: 15.2, pts: 11.82, started: false }
+    ],
+    Brandon: [
+      { n: "Joe Burrow", pos: "QB", proj: 19.1, pts: 10.24, started: true },
+      { n: "Josh Jacobs", pos: "RB", proj: 13.6, pts: 10.7, started: true },
+      { n: "Jacory Croskey-Merritt", pos: "RB", proj: 12.7, pts: 11.9, started: true },
+      { n: "Ja'Marr Chase", pos: "WR", proj: 20.5, pts: 29.2, started: true },
+      { n: "Malik Nabers", pos: "WR", proj: 15.5, pts: 4.7, started: true },
+      { n: "Travis Kelce", pos: "TE", proj: 11.1, pts: 6.4, started: true },
+      { n: "Khalil Shakir", pos: "WR", proj: 10.5, pts: 20.0, started: true },
+      { n: "Packers", pos: "DST", proj: 7.1, pts: 10.0, started: true },
+      { n: "Chase McLaughlin", pos: "K", proj: 9.6, pts: 11.7, started: true },
+      { n: "Derrick Henry", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Breece Hall", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Cam Skattebo", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Vikings", pos: "DST", proj: 5.8, pts: 6.0, started: false },
+      { n: "Rico Dowdle", pos: "RB", proj: 7.8, pts: 0.3, started: false },
+      { n: "Brandon Aiyuk", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Emanuel Wilson", pos: "RB", proj: 8.8, pts: 11.2, started: false }
+    ],
+    Reese: [
+      { n: "Trevor Lawrence", pos: "QB", proj: 17.2, pts: 10.56, started: true },
+      { n: "Omarion Hampton", pos: "RB", proj: 14.1, pts: 4.9, started: true },
+      { n: "Chase Brown", pos: "RB", proj: 13.3, pts: 10.3, started: true },
+      { n: "CeeDee Lamb", pos: "WR", proj: 20.4, pts: 20.9, started: true },
+      { n: "Chris Olave", pos: "WR", proj: 14.0, pts: 1.9, started: true },
+      { n: "T.J. Hockenson", pos: "TE", proj: 12.1, pts: 10.8, started: true },
+      { n: "Rome Odunze", pos: "WR", proj: 11.3, pts: 29.9, started: true },
+      { n: "Bengals", pos: "DST", proj: 7.0, pts: 3.0, started: true },
+      { n: "Brandon Aubrey", pos: "K", proj: 10.5, pts: 3.9, started: true },
+      { n: "Parker Washington", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Dalton Kincaid", pos: "TE", proj: 8.1, pts: 14.1, started: false },
+      { n: "Ashton Jeanty", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Mike Washington Jr.", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "KC Concepcion", pos: "WR", proj: 9.2, pts: 17.4, started: false },
+      { n: "Steelers", pos: "DST", proj: 5.9, pts: 8.0, started: false },
+      { n: "Antonio Williams", pos: "WR", proj: 0.0, pts: 0.0, started: false }
+    ],
+    Mirsky: [
+      { n: "Josh Allen", pos: "QB", proj: 20.3, pts: 21.68, started: true },
+      { n: "D'Andre Swift", pos: "RB", proj: 14.0, pts: 3.5, started: true },
+      { n: "Chris Rodriguez Jr.", pos: "RB", proj: 12.6, pts: 3.2, started: true },
+      { n: "Justin Jefferson", pos: "WR", proj: 18.3, pts: 40.9, started: true },
+      { n: "DeVonta Smith", pos: "WR", proj: 16.7, pts: 16.0, started: true },
+      { n: "Harold Fannin Jr.", pos: "TE", proj: 9.7, pts: 11.1, started: true },
+      { n: "Nico Collins", pos: "WR", proj: 12.6, pts: 4.5, started: true },
+      { n: "Broncos", pos: "DST", proj: 7.6, pts: 10.0, started: true },
+      { n: "Chris Boswell", pos: "K", proj: 8.7, pts: 7.1, started: true },
+      { n: "Garrett Wilson", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Deebo Samuel Sr.", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Seahawks", pos: "DST", proj: 4.7, pts: 13.0, started: false },
+      { n: "Ollie Gordon II", pos: "RB", proj: 13.5, pts: 5.6, started: false },
+      { n: "Adonai Mitchell", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Dalton Schultz", pos: "TE", proj: 7.1, pts: 1.5, started: false },
+      { n: "Bears", pos: "DST", proj: 3.5, pts: 15.0, started: false }
+    ],
+    Logan: [
+      { n: "Jared Goff", pos: "QB", proj: 18.7, pts: 15.32, started: true },
+      { n: "Bijan Robinson", pos: "RB", proj: 21.0, pts: 15.2, started: true },
+      { n: "Kenneth Walker III", pos: "RB", proj: 18.4, pts: 19.0, started: true },
+      { n: "George Pickens", pos: "WR", proj: 14.9, pts: 5.3, started: true },
+      { n: "Carnell Tate", pos: "WR", proj: 12.8, pts: 30.7, started: true },
+      { n: "Sam LaPorta", pos: "TE", proj: 10.8, pts: 5.3, started: true },
+      { n: "Jaylen Warren", pos: "RB", proj: 13.9, pts: 11.7, started: true },
+      { n: "Buccaneers", pos: "DST", proj: 7.1, pts: 11.0, started: true },
+      { n: "Will Reichard", pos: "K", proj: 10.2, pts: 13.7, started: true },
+      { n: "Jaylen Waddle", pos: "WR", proj: 9.4, pts: 10.6, started: false },
+      { n: "Jordyn Tyson", pos: "WR", proj: 8.5, pts: 5.8, started: false },
+      { n: "Rams", pos: "DST", proj: 4.8, pts: 4.0, started: false },
+      { n: "Josh Cameron", pos: "WR", proj: 10.2, pts: 3.5, started: false },
+      { n: "RJ Harvey", pos: "RB", proj: 8.7, pts: 17.6, started: false },
+      { n: "Devin Singletary", pos: "RB", proj: 12.8, pts: 11.2, started: false },
+      { n: "Caleb Douglas", pos: "WR", proj: 9.5, pts: 11.0, started: false }
+    ],
+    JD: [
+      { n: "Jayden Daniels", pos: "QB", proj: 21.6, pts: 0.4, started: true },
+      { n: "Kyren Williams", pos: "RB", proj: 16.0, pts: 2.5, started: true },
+      { n: "Kyle Monangai", pos: "RB", proj: 8.5, pts: 7.8, started: true },
+      { n: "DJ Moore", pos: "WR", proj: 13.5, pts: 7.5, started: true },
+      { n: "Jordan Addison", pos: "WR", proj: 10.5, pts: 6.1, started: true },
+      { n: "Isaiah Likely", pos: "TE", proj: 11.2, pts: 18.7, started: true },
+      { n: "Mike Evans", pos: "WR", proj: 14.8, pts: 9.4, started: true },
+      { n: "Cardinals", pos: "DST", proj: 6.4, pts: 6.0, started: true },
+      { n: "Cam Little", pos: "K", proj: 10.4, pts: 2.3, started: true },
+      { n: "Jonathan Taylor", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Emeka Egbuka", pos: "WR", proj: 11.7, pts: 10.7, started: false },
+      { n: "Emmett Johnson", pos: "RB", proj: 7.0, pts: 6.0, started: false },
+      { n: "Keenan Allen", pos: "WR", proj: 9.8, pts: 22.9, started: false },
+      { n: "Seth McGowan", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Tyler Badie", pos: "RB", proj: 1.2, pts: 2.4, started: false },
+      { n: "Mike Gesicki", pos: "TE", proj: 8.1, pts: 2.2, started: false }
+    ],
+    Evan: [
+      { n: "Jordan Love", pos: "QB", proj: 16.5, pts: 23.76, started: true },
+      { n: "Javonte Williams", pos: "RB", proj: 14.9, pts: 7.6, started: true },
+      { n: "Blake Corum", pos: "RB", proj: 15.3, pts: 13.0, started: true },
+      { n: "Matthew Golden", pos: "WR", proj: 16.0, pts: 25.6, started: true },
+      { n: "Malachi Fields", pos: "WR", proj: 10.1, pts: 4.4, started: true },
+      { n: "George Kittle", pos: "TE", proj: 14.0, pts: 14.8, started: true },
+      { n: "Saquon Barkley", pos: "RB", proj: 12.8, pts: 23.8, started: true },
+      { n: "Eagles", pos: "DST", proj: 6.9, pts: 8.0, started: true },
+      { n: "Drew Stevens", pos: "K", proj: 9.5, pts: 11.1, started: true },
+      { n: "Puka Nacua", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Quinshon Judkins", pos: "RB", proj: 11.5, pts: 10.4, started: false },
+      { n: "Devaughn Vele", pos: "WR", proj: 8.2, pts: 12.0, started: false },
+      { n: "Xavier Hutchinson", pos: "WR", proj: 7.7, pts: 12.3, started: false },
+      { n: "Justice Hill", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Tank Dell", pos: "WR", proj: 7.7, pts: 6.5, started: false },
+      { n: "Konata Mumpfield", pos: "WR", proj: 8.3, pts: 6.3, started: false }
+    ],
+    Seth: [
+      { n: "Dak Prescott", pos: "QB", proj: 17.3, pts: 7.82, started: true },
+      { n: "Jahmyr Gibbs", pos: "RB", proj: 28.4, pts: 23.5, started: true },
+      { n: "Tony Pollard", pos: "RB", proj: 16.9, pts: 11.7, started: true },
+      { n: "Drake London", pos: "WR", proj: 15.5, pts: 22.8, started: true },
+      { n: "Jameson Williams", pos: "WR", proj: 12.8, pts: 3.4, started: true },
+      { n: "Kyle Pitts Sr.", pos: "TE", proj: 8.5, pts: 7.4, started: true },
+      { n: "Jonah Coleman", pos: "RB", proj: 15.6, pts: 16.3, started: true },
+      { n: "Bills", pos: "DST", proj: 7.4, pts: 5.0, started: true },
+      { n: "Tyler Bass", pos: "K", proj: 11.6, pts: 7.9, started: true },
+      { n: "Brock Bowers", pos: "TE", proj: 0.0, pts: 0.0, started: false },
+      { n: "Zay Flowers", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "DK Metcalf", pos: "WR", proj: 9.8, pts: 9.9, started: false },
+      { n: "Jakobi Meyers", pos: "WR", proj: 12.5, pts: 17.3, started: false },
+      { n: "Josh Downs", pos: "WR", proj: 7.2, pts: 16.6, started: false },
+      { n: "Dallas Goedert", pos: "TE", proj: 0.0, pts: 0.0, started: false },
+      { n: "Braelon Allen", pos: "RB", proj: 0.0, pts: 0.0, started: false }
+    ],
+    Hampton: [
+      { n: "Patrick Mahomes", pos: "QB", proj: 14.6, pts: 13.2, started: true },
+      { n: "Bucky Irving", pos: "RB", proj: 22.3, pts: 20.8, started: true },
+      { n: "Aaron Jones Sr.", pos: "RB", proj: 11.0, pts: 16.8, started: true },
+      { n: "Jaxon Smith-Njigba", pos: "WR", proj: 24.9, pts: 5.2, started: true },
+      { n: "Tetairoa McMillan", pos: "WR", proj: 13.7, pts: 22.4, started: true },
+      { n: "Trey McBride", pos: "TE", proj: 15.3, pts: 13.4, started: true },
+      { n: "Rashee Rice", pos: "WR", proj: 10.3, pts: 9.2, started: true },
+      { n: "Lions", pos: "DST", proj: 4.7, pts: 10.0, started: true },
+      { n: "Dominic Zvada", pos: "K", proj: 10.7, pts: 4.1, started: true },
+      { n: "Kenny Gainwell", pos: "RB", proj: 0.0, pts: 0.0, started: false },
+      { n: "Malik Washington", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Jordan Mason", pos: "RB", proj: 10.9, pts: 11.5, started: false },
+      { n: "Tre Tucker", pos: "WR", proj: 0.0, pts: 0.0, started: false },
+      { n: "Makai Lemon", pos: "WR", proj: 7.9, pts: 5.1, started: false },
+      { n: "Dylan Sampson", pos: "RB", proj: 9.1, pts: 10.1, started: false },
+      { n: "Samaje Perine", pos: "RB", proj: 9.0, pts: 5.7, started: false }
+    ],
+    Matthew: [
+      { n: "Sam Darnold", pos: "QB", proj: 17.9, pts: 6.28, started: true },
+      { n: "Christian McCaffrey", pos: "RB", proj: 20.0, pts: 24.8, started: true },
+      { n: "Tyler Allgeier", pos: "RB", proj: 12.6, pts: 21.8, started: true },
+      { n: "Stefon Diggs", pos: "WR", proj: 12.8, pts: 6.0, started: true },
+      { n: "Cooper Kupp", pos: "WR", proj: 8.1, pts: 2.2, started: true },
+      { n: "AJ Barner", pos: "TE", proj: 9.5, pts: 16.6, started: true },
+      { n: "Rhamondre Stevenson", pos: "RB", proj: 14.4, pts: 15.6, started: true },
+      { n: "Texans", pos: "DST", proj: 5.7, pts: 4.0, started: true },
+      { n: "Jason Myers", pos: "K", proj: 8.8, pts: 11.7, started: true },
+      { n: "Ladd McConkey", pos: "WR", proj: 10.7, pts: 17.2, started: false },
+      { n: "Caleb Williams", pos: "QB", proj: 14.4, pts: 21.16, started: false },
+      { n: "Jalen Coker", pos: "WR", proj: 11.6, pts: 2.0, started: false },
+      { n: "Tucker Kraft", pos: "TE", proj: 9.4, pts: 3.7, started: false },
+      { n: "Denzel Boston", pos: "WR", proj: 9.3, pts: 2.9, started: false },
+      { n: "David Montgomery", pos: "RB", proj: 9.0, pts: 7.9, started: false },
+      { n: "Colbie Young", pos: "WR", proj: 3.1, pts: 3.3, started: false }
+    ]
   }
 };
 
@@ -2445,6 +2631,21 @@ const STORYLINES = {
       Brandon: "Brandon lost to Logan 81.64 to 112.72, posting the lowest score of the week and the worst performance against the league average (45.23 points below). Ja'Marr Chase (2.5 against 23.5, the biggest bust of the week and his 4th team bust) had one catch for 15 yards in Cincinnati's 19-9 win over New Orleans, Breece Hall (2.3) struggled in the Jets' 23-12 win, and Chase McLaughlin (1.0) missed two first-half field goals for Tampa Bay. Joe Burrow (19.14, his 4th team MVP) scored a rushing touchdown and extended his streak of games with multiple offensive touchdowns to 10, and the Vikings defense (17.0) forced four turnovers. Jacory Croskey-Merritt (15.7) scored two rushing touchdowns for Washington from the bench, part of 17.20 points left there. Brandon is 6-6, down two spots to #6, and -800 for the playoffs, with Noah next as a 4-point underdog.",
       Matthew: "Matthew beat Evan 130.30 to 90.52, a 39.78-point blowout, to improve to 3-9. Rhamondre Stevenson (42.0 against a 13.1 projection, the biggest boom of the week and his first team MVP) ran for 109 yards and three touchdowns and caught another in New England's 35-10 win over the Chargers, Caleb Williams (25.3) threw the game-winning touchdown to Rome Odunze in Chicago's 39-35 win at Detroit, Christian McCaffrey (19.1) caught the tying touchdown from Mac Jones in San Francisco's win, and Spencer Shrader (16.1) kicked well. Colston Loveland (-0.5 against 10.5, his 2nd team bust) was the miss, and 42.00 points stayed on the bench, led by Jalen Coker (28.2) after Carolina's win. Matthew is last at #10 and +5000 for the playoffs, and plays Hampton next as a 16.5-point underdog.",
       Evan: "Evan lost to Matthew 90.52 to 130.30, and Evan's optimal lineup (139.82) would have won, with Blake Corum (28.5) sitting on the bench after carrying 34 times for 184 yards in the Rams' 26-13 win over Green Bay, part of 49.30 points left there. Javonte Williams (33.3, his 3rd team MVP) was the bright spot in Dallas' 39-38 loss, the Jets defense (14.0) got two sacks from David Bailey and sacked Kyle McCord five times, and George Kittle (13.5) helped. Saquon Barkley (0.7 against 14.2, his 3rd team bust) was a no-show for Philadelphia, and Jordan Love (8.62) threw two interceptions for Green Bay. Evan is 4-8, still #9, and +5000 for the playoffs. Seth is next, and Evan is a 14-point underdog."
+    }
+  },
+  13: {
+    league: "Week 13 shook up the playoff races. Brock Purdy threw four touchdowns and 308 yards in San Francisco's 33-23 win over the Giants to improve the 49ers to 11-1, and Justin Jefferson caught 13 passes for a career-high 219 yards and a touchdown in Minnesota's 30-17 win over Carolina, with Kirk Cousins throwing for 382 yards. In Cleveland, Shedeur Sanders threw two touchdowns and ran for 75 yards in a 27-10 win over Cincinnati, a game in which Joe Burrow was sacked five times and threw no touchdown passes, although Ja'Marr Chase caught 12 balls for 172 yards. New England stopped Josh Allen on a fourth-and-goal sneak to hold off Buffalo 26-24 with Tommy DeVito throwing for 265 yards and two touchdowns, while Drake Maye is out with a fractured fibula. Chicago beat Jacksonville 27-9 with Rome Odunze setting a career high with 129 yards and two touchdowns, and Pittsburgh beat Houston 13-10 on a 32-yard walk-off field goal by Chris Boswell. Arizona beat Philadelphia 39-38 behind Kedon Slovis, who threw for 309 yards and three touchdowns in his first NFL start, Denver beat Miami 41-10, and Green Bay beat New Orleans 33-20 as Jordan Love threw for 344 yards and three touchdowns. Carnell Tate opened Tennessee's 27-20 win over Washington with an 83-yard touchdown and finished with 187 yards, while Jayden Daniels left that game with an ankle injury. Detroit beat Atlanta 20-12, with Jahmyr Gibbs scoring his league-leading 17th rushing touchdown before leaving with an ankle injury, and Penei Sewell also left hurt. Tampa Bay beat the Chargers 20-12, which eliminated Los Angeles from playoff contention, and Kansas City beat the Rams 17-10 on Thursday night. On Monday night, Seattle beat Dallas 36-10, scoring 30 first-half points as Zach Charbonnet ran for 111 yards and two touchdowns.",
+    teams: {
+      Evan: "Evan beat Seth 132.06 to 105.82 for the top score of the week, 20.30 points above the league average, and improved to 5-8, up one spot to #8. Matthew Golden (25.6, his 2nd team MVP) caught his way to 136 yards and a touchdown in Green Bay's 33-20 win over New Orleans, Jordan Love (23.76) threw for 344 yards and three touchdowns in the same game, and Saquon Barkley (23.8) ran for 100 yards and two touchdowns in Philadelphia's 39-38 loss at Arizona. George Kittle (14.8) added a big day in San Francisco's win. Javonte Williams (7.6 against 14.9, his 2nd team bust) was the miss in Dallas' 36-10 Monday night loss, and 12.30 points stayed on the bench. Evan is out of the playoff race and has Mirsky next as a 5.5-point underdog.",
+      Noah: "Noah beat Brandon 130.62 to 114.84 and left almost nothing on the bench, 0.20 points behind an optimal lineup of 130.82. Brock Purdy (29.32, his first team MVP) threw four touchdowns in San Francisco's 33-23 win over the Giants, Zach Charbonnet (26.5) ran for 111 yards and two touchdowns in Seattle's 36-10 win over Dallas on Monday night, Christian Watson (20.3) caught a touchdown in Green Bay's win, and James Cook III (14.3) ran hard in Buffalo's 26-24 loss. Amon-Ra St. Brown (12.1 against 18.7, his 2nd team bust) was the only real miss. Noah is 8-5, #3 and a locked playoff team, with JD next as a 9.5-point favorite.",
+      Brandon: "Brandon lost to Noah 114.84 to 130.62 and is 6-7, #6, and -507 for the playoffs. Ja'Marr Chase (29.2, his 5th team MVP) caught 12 passes for 172 yards in Cincinnati's 27-10 loss at Cleveland, Khalil Shakir (20.0) helped in Buffalo's loss, and Chase McLaughlin (11.7) and the Packers defense (10.0) added to the total. Joe Burrow (10.24) was sacked five times and threw no touchdown passes in that loss, and Malik Nabers (4.7 against 15.5, his 3rd team bust) caught two passes for 27 yards on six targets in New York's loss to San Francisco. 6.50 points stayed on the bench. Matthew is next, with Brandon a 13-point favorite.",
+      Reese: "Reese lost to Mirsky 96.16 to 117.98 and is 7-6, #5 and a locked playoff team. Rome Odunze (29.9, his first team MVP) caught two touchdowns and had 129 yards in Chicago's 27-9 win over Jacksonville, but Trevor Lawrence (10.56) went 18 of 38 for 149 yards with three interceptions in the same game, and CeeDee Lamb (20.9) played in Dallas' 36-10 loss. Chris Olave (1.9 against 14.0, his 2nd team bust) and the Bengals defense (3.0) were the big misses in Cincinnati's 27-10 loss at Cleveland. 23.80 points stayed on the bench, led by KC Concepcion (17.4) after his 66-yard touchdown catch from Shedeur Sanders. Logan is next, with Reese a 5-point underdog.",
+      Mirsky: "Mirsky beat Reese 117.98 to 96.16 and is 5-8, #7, and +509 for the playoffs. Justin Jefferson (40.9 against an 18.3 projection, the biggest boom of the week and the top individual score, his first team MVP) caught 13 passes for a career-high 219 yards and a touchdown in Minnesota's 30-17 win over Carolina. Josh Allen (21.68) threw two touchdowns and ran for 70 yards in Buffalo's 26-24 loss to New England, the Broncos defense (10.0) helped in a 41-10 win over Miami, and Chris Boswell (7.1) kicked the 32-yard walk-off field goal for Pittsburgh. D'Andre Swift (3.5 against 14.0, his 2nd team bust) was the miss, and 7.40 points stayed on the bench. Evan is next, with Mirsky a 5.5-point favorite.",
+      Logan: "Logan beat JD 127.22 to 60.70, the biggest blowout of the week at 66.52 points, and is 10-3, #1 in the power rankings with a locked playoff spot. Carnell Tate (30.7, his first team MVP) opened Tennessee's 27-20 win over Washington with an 83-yard touchdown and finished with 187 yards, Kenneth Walker III (19.0) scored in Kansas City's 17-10 win over the Rams, Jared Goff (15.32) threw a touchdown in Detroit's win over Atlanta, and Will Reichard (13.7) and the Buccaneers defense (11.0) helped. George Pickens (5.3 against 14.9, his 2nd team bust) was the miss in Dallas' loss, and 11.60 points stayed on the bench. Reese is next, with Logan a 5-point favorite.",
+      JD: "JD lost to Logan 60.70 to 127.22, the lowest score of the week and 57.90 points below the league average, and is 5-8, down one spot to #9. Jayden Daniels (0.4 against 21.6, the biggest bust of the week and his 2nd team bust) left Washington's 27-20 loss at Tennessee with an ankle injury and Marcus Mariota finished the game. Isaiah Likely (18.7, his 5th team MVP) was the only starter above 10, and Kyren Williams (2.5) and Cam Little (2.3) were also quiet. 23.50 points stayed on the bench, led by Keenan Allen (22.9) after San Francisco's win. JD is out of the playoff race and has Noah next as a 9.5-point underdog.",
+      Seth: "Seth lost to Evan 105.82 to 132.06 at 6-7, #4, and is a locked playoff team. Jahmyr Gibbs (23.5, his 7th team MVP) had 91 receiving yards and his league-leading 17th rushing touchdown in Detroit's 20-12 win at Atlanta before leaving with an ankle injury, Drake London (22.8) had a big day in Atlanta's loss, and Jonah Coleman (16.3) helped in Denver's 41-10 win. Dak Prescott (7.82 against 17.3, his first team bust) struggled in Dallas' 36-10 loss, and 18.80 points stayed on the bench, led by Jakobi Meyers (17.3) and Josh Downs (16.6). Hampton is next, with Seth a 3-point favorite.",
+      Hampton: "Hampton beat Matthew 115.10 to 108.98, the closest game of the week at 6.12 points, and is 10-3, #2 and a locked playoff team. Tetairoa McMillan (22.4, his first team MVP) was the bright spot in Carolina's 30-17 loss to Minnesota, Bucky Irving (20.8) ran a career-high 30 times for Tampa Bay in a 20-12 win over the Chargers, Aaron Jones Sr. (16.8) helped in the Vikings' win, and the Lions defense (10.0) helped. Jaxon Smith-Njigba (5.2 against 24.9, his 2nd team bust) was the miss in Seattle's 36-10 win, and Patrick Mahomes (13.2) managed in Kansas City's 17-10 win over the Rams. 6.30 points stayed on the bench. Seth is next, with Hampton a 3-point underdog.",
+      Matthew: "Matthew lost to Hampton 108.98 to 115.10 by 6.12 points and is 3-10, last at #10 and out of the playoff race, and Matthew's optimal lineup (138.86) would have won, with Caleb Williams (21.16) on the bench for 29.88 points left there after three touchdowns in Chicago's 27-9 win, two of them to Odunze. Christian McCaffrey (24.8, his 8th team MVP) was the top starter in San Francisco's 33-23 win over the Giants, Tyler Allgeier (21.8) ran for 141 yards in Arizona's 39-38 win, and Barner (16.6) and Rhamondre Stevenson (15.6) helped. Sam Darnold (6.28 against 17.9, his first team bust) was the miss in Seattle's win. Brandon is next, with Matthew a 13-point underdog."
     }
   }
 };
