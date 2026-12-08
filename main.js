@@ -151,6 +151,35 @@ function buildRecapSentences(r) {
   return sentences;
 }
 
+function buildSeedingHtml(team) {
+  if (typeof seedingScenarios !== "function") return "";
+  const s = seedingScenarios(team);
+  if (!s) return "";
+  let status;
+  if (s.eliminated) status = "Eliminated from playoff contention";
+  else if (s.clinchedBye) status = "Clinched a playoff spot and a first-round bye";
+  else if (s.clinchedPlayoffs) status = "Clinched a playoff spot";
+  else status = "Still fighting for a playoff spot";
+  const gamesList = s.games.map(g => `${g[0]} vs ${g[1]}`).join(" · ");
+  const rows = s.scenarios.map(sc => `
+    <div class="seeding-row${sc.tiebreak ? " seeding-row--tb" : ""}">
+      <div class="seeding-row__label">${sc.label}</div>
+      <div class="seeding-row__conds">${sc.conditions.map(c => `<div>${c}</div>`).join("")}</div>
+    </div>`).join("");
+  const tbNote = s.scenarios.some(x => x.tiebreak)
+    ? `<p class="seeding-card__note">A split like “#1 or #2 seed” means the records tie and the seed comes down to total points scored, which is close enough that Week ${s.week} scoring can flip it${s.notes.length ? ` (${s.notes.join("; ")})` : ""}.</p>` : "";
+  const elimNote = s.eliminated
+    ? `<p class="seeding-card__note">Ties in record are broken by total points scored, so only a 100+ point swing in the points race could change this.</p>` : "";
+  return `
+    <div class="seeding-card">
+      <div class="seeding-card__label">Week ${s.week} Seeding Scenarios</div>
+      <div class="seeding-card__status">${status}</div>
+      <div class="seeding-card__games">Final week: ${gamesList}</div>
+      ${s.eliminated ? "" : rows}
+      ${tbNote}${elimNote}
+    </div>`;
+}
+
 function renderTeamRecap(seasonSim) {
   const team = getSelectedTeam();
   const week = latestWeek();
@@ -213,6 +242,7 @@ function renderTeamRecap(seasonSim) {
     <p class="team-recap__prose">${prose}</p>
     ${recap.personalHighlight ? `<p class="team-recap__highlight">${recap.personalHighlight}</p>` : ""}
     ${spotlightHtml}
+    ${buildSeedingHtml(team)}
     <div class="stat-chips">
       <div class="stat-chip"><div class="stat-chip__label">Record</div><div class="stat-chip__value">${recap.me.wins}-${recap.me.losses}</div></div>
       <div class="stat-chip"><div class="stat-chip__label">Power Score</div><div class="stat-chip__value">${fmt2(recap.me.power)}</div></div>
