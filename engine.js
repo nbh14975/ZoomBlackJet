@@ -632,3 +632,120 @@ function weeklyAwards(week) {
     topScorerPlayer: leagueTopScorer(week)
   };
 }
+
+// ---- Final-week seeding scenarios -----------------------------------
+// Enumerates every combination of results for the last regular-season
+// week and reports, for one team, which results lead to which seed.
+// Ties in wins are broken by total points scored (same as standings()).
+// When a tie is close enough that one week of scoring could flip it, the
+// outcome is reported as a seed range decided by points.
+function seedingScenarios(team) {
+  const lw = latestWeek();
+  const finalWeek = lw + 1;
+  if (finalWeek !== REGULAR_SEASON_WEEKS) return null;
+
+  const games = [];
+  const seen = new Set();
+  [team, ...TEAMS.filter(t => t !== team)].forEach(t => {
+    if (seen.has(t)) return;
+    const o = opponentOf(t, finalWeek);
+    seen.add(t); seen.add(o);
+    games.push([t, o]);
+  });
+  const n = games.length;
+  const base = {};
+  standings(lw).forEach(r => (base[r.team] = { wins: r.wins, pf: r.pointsFor }));
+
+  const TIE_GAP = 100; // a points gap smaller than this could be erased in one week
+  const outcomes = [];
+  const closeRivals = {};
+  for (let mask = 0; mask < (1 << n); mask++) {
+    const wins = {};
+    TEAMS.forEach(t => (wins[t] = base[t].wins));
+    games.forEach((g, i) => { wins[(mask >> i) & 1 ? g[0] : g[1]]++; });
+    let ahead = 0, close = 0;
+    TEAMS.forEach(t => {
+      if (t === team) return;
+      if (wins[t] > wins[team]) ahead++;
+      else if (wins[t] === wins[team]) {
+        if (Math.abs(base[t].pf - base[team].pf) < TIE_GAP) { close++; closeRivals[t] = true; }
+        else if (base[t].pf > base[team].pf) ahead++;
+      }
+    });
+    outcomes.push({ mask, lo: ahead + 1, hi: ahead + 1 + close });
+  }
+  const cap = v => Math.min(v, PLAYOFF_TEAMS + 1); // 7 means "out"
+  outcomes.forEach(o => { o.lo = cap(o.lo); o.hi = cap(o.hi); o.key = o.lo + "-" + o.hi; });
+
+  const groups = {};
+  outcomes.forEach(o => (groups[o.key] = groups[o.key] || []).push(o.mask));
+  const full = (1 << n) - 1;
+  function primeImplicants(minterms) {
+    let cur = minterms.map(m => ({ val: m, mask: full }));
+    const primes = [];
+    while (cur.length) {
+      const used = new Set(), next = new Map();
+      for (let i = 0; i < cur.length; i++) for (let j = i + 1; j < cur.length; j++) {
+        const a = cur[i], b = cur[j];
+        if (a.mask !== b.mask) continue;
+        const diff = a.val ^ b.val;
+        if (diff && (diff & (diff - 1)) === 0) {
+          const m = a.mask & ~diff, v = a.val & m;
+          next.set(m + ":" + v, { val: v, mask: m });
+          used.add(i); used.add(j);
+        }
+      }
+      cur.forEach((t, i) => { if (!used.has(i)) primes.push(t); });
+      cur = [...next.values()];
+    }
+    return primes;
+  }
+  function cover(minterms, primes) {
+    const left = new Set(minterms), chosen = [];
+    const covers = (p, m) => (m & p.mask) === p.val;
+    while (left.size) {
+      let best = null, bestN = -1;
+      primes.forEach(p => {
+        const c = [...left].filter(m => covers(p, m)).length;
+        if (c > bestN) { bestN = c; best = p; }
+      });
+      chosen.push(best);
+      [...left].forEach(m => { if (covers(best, m)) left.delete(m); });
+    }
+    return chosen;
+  }
+  function termText(p) {
+    const lits = [];
+    for (let i = 0; i < n; i++) {
+      if (!((p.mask >> i) & 1)) continue;
+      const aWins = (p.val >> i) & 1;
+      const [a, b] = games[i];
+      if (i === 0) lits.push(aWins ? `${a} wins` : `${a} loses`);
+      else lits.push(`${aWins ? a : b} beats ${aWins ? b : a}`);
+    }
+    return lits.length ? lits.join(" + ") : "Any result";
+  }
+  const seedName = v => (v > PLAYOFF_TEAMS ? "Out" : "#" + v);
+
+  const scenarios = Object.keys(groups).map(key => {
+    const [lo, hi] = key.split("-").map(Number);
+    const primes = primeImplicants(groups[key]);
+    const conditions = cover(groups[key], primes).map(termText);
+    const label = lo === hi ? (lo > PLAYOFF_TEAMS ? "Misses the playoffs" : `#${lo} seed`)
+      : (hi > PLAYOFF_TEAMS ? `#${lo} seed or out` : `#${lo} or #${hi} seed`);
+    return { lo, hi, label, tiebreak: lo !== hi, count: groups[key].length, conditions };
+  }).sort((a, b) => a.lo - b.lo || a.hi - b.hi);
+
+  const best = Math.min(...outcomes.map(o => o.lo));
+  const worst = Math.max(...outcomes.map(o => o.hi));
+  const notes = Object.keys(closeRivals).map(t =>
+    `${t} (${base[t].pf.toFixed(2)} pts) vs ${team} (${base[team].pf.toFixed(2)} pts)`);
+  return {
+    team, week: finalWeek, opponent: opponentOf(team, finalWeek), games, scenarios,
+    best, worst,
+    clinchedPlayoffs: worst <= PLAYOFF_TEAMS,
+    clinchedBye: worst <= BYE_SEEDS,
+    eliminated: best > PLAYOFF_TEAMS,
+    notes
+  };
+}
