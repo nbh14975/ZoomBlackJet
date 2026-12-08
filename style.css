@@ -642,3 +642,16 @@ a { color: inherit; }
   .player-spotlights { flex-direction: column; }
   .history-grid { grid-template-columns: 1fr; }
 }
+
+/* Final-week seeding scenarios */
+.seeding-card { margin: 16px 0; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--gold, #d4a72c); background: rgba(212, 167, 44, 0.07); }
+.seeding-card__label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold, #d4a72c); font-weight: 700; }
+.seeding-card__status { margin-top: 4px; font-size: 18px; font-weight: 700; }
+.seeding-card__games { margin: 4px 0 10px; font-size: 12px; opacity: 0.7; }
+.seeding-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(128, 128, 128, 0.25); }
+.seeding-row__label { font-weight: 700; }
+.seeding-row--tb .seeding-row__label { font-style: italic; }
+.seeding-row__conds div { padding: 1px 0; }
+.seeding-row__conds div + div::before { content: "or "; opacity: 0.6; font-size: 12px; }
+.seeding-card__note { margin: 10px 0 0; font-size: 12px; opacity: 0.75; }
+@media (max-width: 560px) { .seeding-row { grid-template-columns: 1fr; gap: 2px; } }
